@@ -84,7 +84,7 @@ class AquaConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_HOST, default="192.168.1.100"): str,
+                vol.Required(CONF_HOST, default="192.0.2.10"): str,
                 vol.Required(CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL): vol.All(vol.Coerce(float), vol.Range(min=3, max=60)),
                 vol.Required(CONF_COMMAND_TIMEOUT, default=DEFAULT_COMMAND_TIMEOUT): vol.All(vol.Coerce(float), vol.Range(min=2, max=60)),
                 vol.Required(CONF_COMMAND_RETRIES, default=DEFAULT_COMMAND_RETRIES): vol.All(int, vol.Range(min=0, max=3)),

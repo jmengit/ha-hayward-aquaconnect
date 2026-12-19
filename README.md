@@ -28,7 +28,7 @@ Tested against a Hayward AquaConnect AQ-CO-HOMENET local web UI that exposes:
 8. Enter your AquaConnect IP/host, for example:
 
    ```text
-   192.168.1.100
+   192.0.2.10
    ```
 
 Use a DHCP reservation/static IP for the AquaConnect. Some AquaConnect hostnames contain underscores and may not resolve reliably.

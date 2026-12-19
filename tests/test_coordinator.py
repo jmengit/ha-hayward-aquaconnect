@@ -105,7 +105,7 @@ def reset_fake_datetime(monkeypatch):
 
 def test_failure_progression_and_staleness():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         good = AquaConnectStatus(display_line_1="Air Temp 74&#176F", raw_leds="EDTDDCDD3333")
         cast(Any, coord).client = FakeClient(
@@ -161,7 +161,7 @@ def test_failure_progression_and_staleness():
 
 def test_cooldown_skips_device_reads():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         coord.data = {"display_line_1": "cached"}
         fake_client = FakeClient([AquaConnectError("should not be used")])
@@ -179,7 +179,7 @@ def test_cooldown_skips_device_reads():
 
 def test_generic_display_alert_requires_persistent_non_standard_text():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         alert = AquaConnectStatus(
             display_line_1="Service Required",
@@ -212,7 +212,7 @@ def test_generic_display_alert_requires_persistent_non_standard_text():
 
 def test_check_system_display_alert_confirms_immediately_and_survives_rotation():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         alert = AquaConnectStatus(
             display_line_1="No Flow",
@@ -250,7 +250,7 @@ def test_check_system_display_alert_confirms_immediately_and_survives_rotation()
 
 def test_confirmed_display_alert_stays_on_through_multi_page_error_cycle():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         check_system = AquaConnectStatus(
             display_line_1="Check System",
@@ -295,7 +295,7 @@ def test_confirmed_display_alert_stays_on_through_multi_page_error_cycle():
 
 def test_display_alert_confirms_when_same_alert_recurs_between_routine_pages():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         alert = AquaConnectStatus(
             display_line_1="Service Required",
@@ -353,7 +353,7 @@ def test_display_alert_confirms_when_same_alert_recurs_between_routine_pages():
 
 def test_display_alert_does_not_trigger_during_short_menu_navigation():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         menu_pages = [
             AquaConnectStatus(
@@ -403,7 +403,7 @@ def test_display_alert_does_not_trigger_during_short_menu_navigation():
 
 def test_settings_menu_does_not_replace_confirmed_display_alert():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         alert = AquaConnectStatus(
             display_line_1="Check System",
@@ -437,7 +437,7 @@ def test_settings_menu_does_not_replace_confirmed_display_alert():
 
 def test_measurement_values_are_retained_until_twenty_four_hour_stale_threshold():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         pool_temp = AquaConnectStatus(
             display_line_1="Pool Temp 85&#176F",
@@ -472,7 +472,7 @@ def test_measurement_values_are_retained_until_twenty_four_hour_stale_threshold(
 
 def test_heater_setpoint_persists_until_seen_again_without_timeout():
     async def run():
-        entry = FakeEntry(data={"host": "192.168.1.100"}, options={"scan_interval": 5})
+        entry = FakeEntry(data={"host": "192.0.2.10"}, options={"scan_interval": 5})
         coord = coordinator_mod.AquaConnectCoordinator(SimpleNamespace(session=None), entry)
         setpoint = AquaConnectStatus(
             display_line_1="Pool Heat",
